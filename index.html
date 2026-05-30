@@ -1,0 +1,593 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sandesh Kharal | Frontend Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --green: #10b981;
+        }
+        
+        .tail-container {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #f8fafc 0%, #ecfdf5 100%);
+        }
+
+        .nav-link {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-link:hover {
+            color: #10b981;
+            transform: translateY(-2px);
+        }
+
+        .section-header {
+            position: relative;
+        }
+        
+        .section-header:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: #10b981;
+            bottom: -8px;
+            left: 0;
+            border-radius: 9999px;
+        }
+
+        .project-card {
+            transition: all 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgb(16 185 129 / 0.15);
+        }
+
+        .skill-pill {
+            transition: all 0.3s ease;
+        }
+        
+        .skill-pill:hover {
+            background-color: #10b981;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="tail-container bg-zinc-50 text-zinc-800 smooth-scroll">
+    <!-- NAVBAR -->
+    <nav class="bg-white border-b border-zinc-100 fixed w-full z-50">
+        <div class="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-emerald-500 rounded-2xl flex items-center justify-center text-white font-bold text-xl leading-none pt-0.5">SK</div>
+                <div>
+                    <span class="heading-font text-2xl font-semibold tracking-tighter">Sandesh Kharal</span>
+                </div>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#about" onclick="toggleMobileMenu()" class="nav-link text-zinc-600 hover:text-emerald-600">About</a>
+                <a href="#skills" onclick="toggleMobileMenu()" class="nav-link text-zinc-600 hover:text-emerald-600">Skills</a>
+                <a href="#projects" onclick="toggleMobileMenu()" class="nav-link text-zinc-600 hover:text-emerald-600">Projects</a>
+                <a href="#experience" onclick="toggleMobileMenu()" class="nav-link text-zinc-600 hover:text-emerald-600">Experience</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="nav-link text-zinc-600 hover:text-emerald-600">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="#contact" 
+                   class="hidden md:block px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-3xl transition-colors">
+                    Let's Connect
+                </a>
+                
+                <!-- Mobile Hamburger -->
+                <button id="mobile-menu-button"
+                        class="md:hidden w-10 h-10 flex items-center justify-center text-2xl text-zinc-700"
+                        onclick="toggleMobileMenu()">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-6 py-8 flex flex-col gap-6 text-lg font-medium">
+                <a href="#about" onclick="toggleMobileMenu()" class="nav-link">About</a>
+                <a href="#skills" onclick="toggleMobileMenu()" class="nav-link">Skills</a>
+                <a href="#projects" onclick="toggleMobileMenu()" class="nav-link">Projects</a>
+                <a href="#experience" onclick="toggleMobileMenu()" class="nav-link">Experience</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="nav-link">Contact</a>
+                <a href="#contact" 
+                   class="mt-6 px-8 py-4 bg-emerald-600 text-white text-center font-semibold rounded-3xl">
+                    Let's Connect
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero-bg pt-24 pb-20 md:pt-32 md:pb-28">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <div class="inline-flex items-center gap-2 bg-white rounded-3xl px-5 py-2 text-sm font-medium shadow-sm">
+                    <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                    Available for freelance
+                </div>
+                
+                <h1 class="heading-font text-6xl md:text-7xl font-semibold tracking-tighter leading-none">
+                    Hi, I'm <span class="text-emerald-600">Sandesh Kharal</span>
+                </h1>
+                
+                <p class="text-2xl md:text-3xl text-zinc-600 font-light tracking-tight">
+                    Frontend Developer crafting beautiful,<br>performant digital experiences.
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <a href="#projects" 
+                       class="px-8 py-4 bg-zinc-900 hover:bg-black text-white rounded-3xl font-semibold flex items-center gap-3 transition-all">
+                        View My Work
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#contact" 
+                       class="px-8 py-4 border-2 border-zinc-300 hover:border-emerald-600 rounded-3xl font-semibold transition-all">
+                        Get in touch
+                    </a>
+                </div>
+                
+                <div class="flex items-center gap-8 text-sm pt-6">
+                    <div>
+                        <span class="block text-emerald-600 font-mono text-3xl font-semibold">12+</span>
+                        <span class="text-zinc-500">Projects</span>
+                    </div>
+                    <div>
+                        <span class="block text-emerald-600 font-mono text-3xl font-semibold">3</span>
+                        <span class="text-zinc-500">Years exp</span>
+                    </div>
+                    <div>
+                        <span class="block text-emerald-600 font-mono text-3xl font-semibold">∞</span>
+                        <span class="text-zinc-500">Cups of tea</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hero Visual -->
+            <div class="relative flex justify-center md:justify-end">
+                <div class="relative">
+                    <div class="w-80 h-80 md:w-96 md:h-96 bg-gradient-to-br from-emerald-200 to-teal-100 rounded-[4rem] rotate-6 shadow-2xl overflow-hidden">
+                        <img src="https://picsum.photos/id/1015/600/600" 
+                             alt="Sandesh Kharal"
+                             class="w-full h-full object-cover scale-110 hover:scale-100 transition-transform duration-700">
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 bg-white rounded-3xl shadow-xl p-6 max-w-[220px]">
+                        <div class="flex items-center gap-4">
+                            <div class="text-4xl">🚀</div>
+                            <div>
+                                <div class="font-semibold">Currently building</div>
+                                <div class="text-emerald-600">SaaS dashboard for Nepal startups</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-5">
+                    <div class="sticky top-28">
+                        <span class="uppercase tracking-[2px] text-emerald-600 text-sm font-medium">CHAPTER 01</span>
+                        <h2 class="heading-font text-5xl font-semibold tracking-tighter mt-3">About Me</h2>
+                        <div class="h-px bg-gradient-to-r from-emerald-500 to-transparent my-8"></div>
+                        <p class="text-zinc-600 leading-relaxed">
+                            Passionate frontend developer with a keen eye for clean design and smooth interactions. 
+                            I transform complex problems into simple, beautiful interfaces.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-7">
+                    <div class="prose prose-zinc max-w-none text-lg leading-relaxed">
+                        <p class="mb-6">
+                            With over 3 years of experience in modern web development, I specialize in creating 
+                            responsive, accessible, and high-performance user interfaces using React, Tailwind, and TypeScript.
+                        </p>
+                        <p>
+                            When I'm not coding, you'll find me exploring the mountains of Nepal, capturing moments 
+                            through photography, or experimenting with new design systems. I believe great products 
+                            come from the perfect balance of aesthetics and functionality.
+                        </p>
+                    </div>
+                    
+                    <div class="mt-12 grid grid-cols-2 gap-8">
+                        <div>
+                            <div class="text-emerald-600 mb-2 text-sm font-medium">BASED IN</div>
+                            <div class="font-semibold">Kathmandu, Nepal</div>
+                        </div>
+                        <div>
+                            <div class="text-emerald-600 mb-2 text-sm font-medium">CURRENT FOCUS</div>
+                            <div class="font-semibold">Design Systems • Web Animations • AI Interfaces</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="py-24 bg-zinc-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="uppercase tracking-[2px] text-emerald-600 text-sm font-medium">CHAPTER 02</span>
+                <h2 class="heading-font text-5xl font-semibold tracking-tighter mt-3">Skills &amp; Tools</h2>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <!-- Skill Cards -->
+                <div class="skill-pill bg-white border border-zinc-100 hover:border-emerald-200 rounded-3xl p-8 text-center">
+                    <i class="fa-brands fa-react text-5xl text-sky-500 mb-6"></i>
+                    <div class="font-semibold">React / Next.js</div>
+                </div>
+                <div class="skill-pill bg-white border border-zinc-100 hover:border-emerald-200 rounded-3xl p-8 text-center">
+                    <i class="fa-brands fa-tailwindcss text-5xl text-cyan-500 mb-6"></i>
+                    <div class="font-semibold">Tailwind CSS</div>
+                </div>
+                <div class="skill-pill bg-white border border-zinc-100 hover:border-emerald-200 rounded-3xl p-8 text-center">
+                    <i class="fa-solid fa-code text-5xl text-amber-500 mb-6"></i>
+                    <div class="font-semibold">TypeScript</div>
+                </div>
+                <div class="skill-pill bg-white border border-zinc-100 hover:border-emerald-200 rounded-3xl p-8 text-center">
+                    <i class="fa-brands fa-figma text-5xl text-pink-500 mb-6"></i>
+                    <div class="font-semibold">Figma</div>
+                </div>
+                <div class="skill-pill bg-white border border-zinc-100 hover:border-emerald-200 rounded-3xl p-8 text-center">
+                    <i class="fa-solid fa-leaf text-5xl text-emerald-500 mb-6"></i>
+                    <div class="font-semibold">Framer Motion</div>
+                </div>
+                <div class="skill-pill bg-white border border-zinc-100 hover:border-emerald-200 rounded-3xl p-8 text-center">
+                    <i class="fa-brands fa-js text-5xl text-yellow-500 mb-6"></i>
+                    <div class="font-semibold">JavaScript</div>
+                </div>
+                <div class="skill-pill bg-white border border-zinc-100 hover:border-emerald-200 rounded-3xl p-8 text-center">
+                    <i class="fa-solid fa-database text-5xl text-blue-500 mb-6"></i>
+                    <div class="font-semibold">REST APIs</div>
+                </div>
+                <div class="skill-pill bg-white border border-zinc-100 hover:border-emerald-200 rounded-3xl p-8 text-center">
+                    <i class="fa-solid fa-mobile-screen text-5xl text-violet-500 mb-6"></i>
+                    <div class="font-semibold">Responsive Design</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <span class="uppercase tracking-[2px] text-emerald-600 text-sm font-medium">CHAPTER 03</span>
+                    <h2 class="heading-font text-5xl font-semibold tracking-tighter mt-3">Selected Projects</h2>
+                </div>
+                <a href="#" class="hidden md:flex items-center gap-2 text-sm font-medium group">
+                    View all projects 
+                    <span class="block w-8 h-px bg-zinc-300 group-hover:bg-emerald-500 transition-colors"></span>
+                </a>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card bg-white border border-zinc-100 rounded-3xl overflow-hidden group">
+                    <div class="h-64 bg-zinc-200 relative">
+                        <img src="https://picsum.photos/id/201/800/600" 
+                             alt="Project 1"
+                             class="w-full h-full object-cover transition-transform group-hover:scale-105">
+                        <div class="absolute top-4 right-4 bg-white/90 text-xs font-mono px-3 py-1 rounded-full">2025</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="font-semibold text-lg">HimalayaPay</div>
+                            <div class="text-emerald-600 text-xs font-medium">FINTECH</div>
+                        </div>
+                        <p class="text-zinc-600 text-sm line-clamp-3">
+                            Modern payment platform for Nepali freelancers. Built with Next.js 15, Tailwind, and Stripe integration.
+                        </p>
+                        <div class="flex gap-2 mt-6">
+                            <span class="text-[10px] bg-zinc-100 px-3 py-1 rounded-full">Next.js</span>
+                            <span class="text-[10px] bg-zinc-100 px-3 py-1 rounded-full">Tailwind</span>
+                            <span class="text-[10px] bg-zinc-100 px-3 py-1 rounded-full">Prisma</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card bg-white border border-zinc-100 rounded-3xl overflow-hidden group">
+                    <div class="h-64 bg-zinc-200 relative">
+                        <img src="https://picsum.photos/id/237/800/600" 
+                             alt="Project 2"
+                             class="w-full h-full object-cover transition-transform group-hover:scale-105">
+                        <div class="absolute top-4 right-4 bg-white/90 text-xs font-mono px-3 py-1 rounded-full">2024</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="font-semibold text-lg">Everest Insights</div>
+                            <div class="text-emerald-600 text-xs font-medium">DASHBOARD</div>
+                        </div>
+                        <p class="text-zinc-600 text-sm line-clamp-3">
+                            Real-time analytics dashboard for trekking companies. Features beautiful charts and data visualization.
+                        </p>
+                        <div class="flex gap-2 mt-6">
+                            <span class="text-[10px] bg-zinc-100 px-3 py-1 rounded-full">React</span>
+                            <span class="text-[10px] bg-zinc-100 px-3 py-1 rounded-full">Recharts</span>
+                            <span class="text-[10px] bg-zinc-100 px-3 py-1 rounded-full">Supabase</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="project-card bg-white border border-zinc-100 rounded-3xl overflow-hidden group">
+                    <div class="h-64 bg-zinc-200 relative">
+                        <img src="https://picsum.photos/id/180/800/600" 
+                             alt="Project 3"
+                             class="w-full h-full object-cover transition-transform group-hover:scale-105">
+                        <div class="absolute top-4 right-4 bg-white/90 text-xs font-mono px-3 py-1 rounded-full">2024</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="font-semibold text-lg">Namaste UI</div>
+                            <div class="text-emerald-600 text-xs font-medium">DESIGN SYSTEM</div>
+                        </div>
+                        <p class="text-zinc-600 text-sm line-clamp-3">
+                            Open-source component library for Nepali startups. 60+ accessible components with dark mode.
+                        </p>
+                        <div class="flex gap-2 mt-6">
+                            <span class="text-[10px] bg-zinc-100 px-3 py-1 rounded-full">Storybook</span>
+                            <span class="text-[10px] bg-zinc-100 px-3 py-1 rounded-full">TypeScript</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="py-24 bg-zinc-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="uppercase tracking-[2px] text-emerald-600 text-sm font-medium">CHAPTER 04</span>
+                <h2 class="heading-font text-5xl font-semibold tracking-tighter mt-3">Experience</h2>
+            </div>
+            
+            <div class="max-w-3xl mx-auto space-y-16">
+                <!-- Exp 1 -->
+                <div class="grid md:grid-cols-12 gap-8">
+                    <div class="md:col-span-4">
+                        <div class="text-emerald-600 font-medium">2024 — Present</div>
+                        <div class="mt-1 font-semibold">Senior Frontend Developer</div>
+                        <div class="text-zinc-500 text-sm">TechMandu • Kathmandu</div>
+                    </div>
+                    <div class="md:col-span-8">
+                        <p class="text-zinc-600">
+                            Leading frontend architecture for multiple SaaS products. Implemented design system that improved 
+                            development velocity by 45%. Mentoring junior developers.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Exp 2 -->
+                <div class="grid md:grid-cols-12 gap-8">
+                    <div class="md:col-span-4">
+                        <div class="text-emerald-600 font-medium">2023 — 2024</div>
+                        <div class="mt-1 font-semibold">Frontend Developer</div>
+                        <div class="text-zinc-500 text-sm">CloudHimal • Remote</div>
+                    </div>
+                    <div class="md:col-span-8">
+                        <p class="text-zinc-600">
+                            Developed 8+ client websites and internal tools using React and Next.js. 
+                            Focused heavily on performance optimization and SEO.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Exp 3 -->
+                <div class="grid md:grid-cols-12 gap-8">
+                    <div class="md:col-span-4">
+                        <div class="text-emerald-600 font-medium">2022 — 2023</div>
+                        <div class="mt-1 font-semibold">Junior Web Developer</div>
+                        <div class="text-zinc-500 text-sm">Freelance</div>
+                    </div>
+                    <div class="md:col-span-8">
+                        <p class="text-zinc-600">
+                            Built custom websites for local businesses and NGOs in Nepal. 
+                            Specialized in converting Figma designs into pixel-perfect, responsive code.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-20">
+                <div>
+                    <span class="uppercase tracking-[2px] text-emerald-600 text-sm font-medium">CHAPTER 05</span>
+                    <h2 class="heading-font text-5xl font-semibold tracking-tighter mt-3 leading-none">Let's create<br>something great</h2>
+                    <p class="mt-8 text-zinc-600 max-w-md">
+                        Whether you have a project in mind or just want to say hello, 
+                        I'm always excited to connect with fellow creators.
+                    </p>
+                    
+                    <div class="mt-12 space-y-6">
+                        <div class="flex items-center gap-4">
+                            <i class="fa-solid fa-envelope text-emerald-500 text-2xl"></i>
+                            <div>
+                                <div class="text-xs text-zinc-500">EMAIL</div>
+                                <a href="mailto:hello@sandeshkharal.com" class="font-medium hover:text-emerald-600">hello@sandeshkharal.com</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <i class="fa-solid fa-phone text-emerald-500 text-2xl"></i>
+                            <div>
+                                <div class="text-xs text-zinc-500">PHONE</div>
+                                <a href="tel:+9779841234567" class="font-medium hover:text-emerald-600">+977 984-1234567</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <form class="space-y-8" onsubmit="handleSubmit(event)">
+                    <div>
+                        <label class="block text-xs font-medium text-zinc-500 mb-2">YOUR NAME</label>
+                        <input type="text" id="name" 
+                               class="w-full border border-zinc-200 focus:border-emerald-300 rounded-3xl px-7 py-6 outline-none transition-colors"
+                               placeholder="John Doe">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-zinc-500 mb-2">EMAIL ADDRESS</label>
+                        <input type="email" id="email" 
+                               class="w-full border border-zinc-200 focus:border-emerald-300 rounded-3xl px-7 py-6 outline-none transition-colors"
+                               placeholder="you@email.com">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-zinc-500 mb-2">MESSAGE</label>
+                        <textarea id="message" rows="6"
+                                  class="w-full border border-zinc-200 focus:border-emerald-300 rounded-3xl px-7 py-6 outline-none transition-colors resize-none"
+                                  placeholder="Tell me about your project..."></textarea>
+                    </div>
+                    <button type="submit"
+                            class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-7 rounded-3xl transition-all active:scale-[0.985]">
+                        SEND MESSAGE
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-zinc-900 text-white py-16">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-emerald-500 rounded-2xl flex items-center justify-center text-white font-bold">SK</div>
+                    <span class="heading-font text-2xl font-semibold tracking-tighter">Sandesh Kharal</span>
+                </div>
+                
+                <div class="text-zinc-400 text-sm text-center md:text-right">
+                    © 2026 Sandesh Kharal. Crafted with intention in the Himalayas.
+                </div>
+                
+                <div class="flex gap-6 text-2xl">
+                    <a href="#" class="hover:text-emerald-400 transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#" class="hover:text-emerald-400 transition-colors"><i class="fa-brands fa-github"></i></a>
+                    <a href="#" class="hover:text-emerald-400 transition-colors"><i class="fa-brands fa-behance"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind script already loaded via CDN
+        
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-button');
+            
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.innerHTML = `<i class="fa-solid fa-xmark"></i>`;
+            } else {
+                menu.classList.add('hidden');
+                icon.innerHTML = `<i class="fa-solid fa-bars"></i>`;
+            }
+        }
+        
+        // Form submission handler
+        function handleSubmit(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            if (!name || !email || !message) {
+                alert("Please fill in all fields.");
+                return;
+            }
+            
+            // Simulate sending
+            const btn = e.target.querySelector('button');
+            const originalText = btn.textContent;
+            
+            btn.textContent = "SENDING...";
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                alert("Thank you! Your message has been received. I'll get back to you soon.");
+                e.target.reset();
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }, 1200);
+        }
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            const menu = document.getElementById('mobile-menu');
+            const button = document.getElementById('mobile-menu-button');
+            
+            if (!menu.contains(e.target) && !button.contains(e.target)) {
+                if (!menu.classList.contains('hidden')) {
+                    menu.classList.add('hidden');
+                    button.innerHTML = `<i class="fa-solid fa-bars"></i>`;
+                }
+            }
+        });
+        
+        // Keyboard support
+        document.addEventListener('keydown', function(e) {
+            if (e.key === "Escape") {
+                const menu = document.getElementById('mobile-menu');
+                if (!menu.classList.contains('hidden')) {
+                    menu.classList.add('hidden');
+                    document.getElementById('mobile-menu-button').innerHTML = `<i class="fa-solid fa-bars"></i>`;
+                }
+            }
+        });
+        
+        // Scroll indicator for navbar
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-sm');
+            } else {
+                nav.classList.remove('shadow-sm');
+            }
+        });
+        
+        console.log('%c✅ Portfolio ready. Built with love for Sandesh Kharal.', 'color: #10b981; font-family: monospace');
+    </script>
+</body>
+</html>
